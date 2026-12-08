@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Neukin Labs</title>
+  <title>Neukin Labs — Embedded Systems Testing</title>
   <meta name="description"
-        content="Neukin Labs">
+      content="Neukin Labs develops modular hardware-in-the-loop (HIL) test systems for embedded controllers.
+      Engineering company based in Sweden.">
   <link rel="icon" href="assets/favicon.ico">
 
   <style>
@@ -103,13 +104,6 @@
       gap: 60px;
     }
 
-    .section-label {
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-    }
-
     h2 {
       font-size: clamp(26px, 3.5vw, 40px);
       line-height: 1.2;
@@ -131,14 +125,6 @@
       font-size: 13px;
     }
 
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
     .product-image {
       display: block;
       width: 100%;
@@ -149,7 +135,19 @@
     .section-grid {
       grid-template-columns: 1fr 1fr;
     }
+    
+    .section-text:first-child {
+      margin-top: 0;
+    }
 
+    .section-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-text a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
     @media (max-width: 700px) {
       .header-inner {
         align-items: flex-start;
@@ -166,11 +164,6 @@
 
       .banner {
         padding: 100px 0;
-      }
-
-      .section-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
       }
 
       section.content {
@@ -195,8 +188,9 @@
           alt="Neukin">
       </a>
       <nav aria-label="Main navigation">
+        <a href="#about">About</a>
         <a href="#helix1">HELIX 1</a>
-        <a href="#contact">Contact</a>
+        <a href="#contact">Pilot</a>
       </nav>
     </div>
   </header>
@@ -206,42 +200,60 @@
     <div class="container">
       <section class="banner">
         <h1>
-          Test at the speed of software development.
+          Faster embedded systems testing.
         </h1>
         <p class="banner-description">
-          Modular, CLI-first deterministic test systems for embedded controllers.
-          Built for modern, agentic test engineering workflows.
+          Modular, deterministic HIL test systems for embedded controllers.
+          Built for modern, AI-assisted test engineering workflows. No GUI required.
         </p>
       </section>
     </div>
+    
+    <section id="about" class="content">
+      <div class="container section-grid">
+        <div>
+          <h2> About Neukin Labs </h2>
+        </div>
+        <div>
+          <p class="section-text">
+            Neukin Labs is a Swedish engineering company founded in 2026.
+          </p>
+          <p class="section-text">
+            While software development tools have evolved over the past decades, physical hardware test systems have fallen behind.
+            We are changing that by building the test systems we ourselves want to use.
+          </p>
+          <p class="section-text">
+            We build modular hardware-in-the-loop (HIL) test systems that shorten the feedback loop between writing software and verifying it on real hardware.
+          </p>
+        </div>
+      </div>
+    </section>
 
     <section id="helix1" class="content">
       <div class="container section-grid">
         <div>
-          <div class="section-label">HELIX 1</div>
+          <h2>HELIX 1</h2>
           <img class="product-image"
                src="assets/Helix1.png"
                alt="Neukin Helix 1 compute carrier board">
         </div>
         <div>
           <h2>
-            Compute at the core. Open protocols at the edge.
+            Compute carrier board with open interfaces
           </h2>
           <p class="section-text">
-            Helix 1 is a compute carrier board. Gigabit Ethernet API on the host side.
-            COTS or custom I/O daughtercards connected via DIN 41612 Type C connector.
-            Multiplexed GPIOs support digital and analog I/O, SPI, CAN, PWM, and more.
+            Helix 1 is a compute carrier board using NXP's dual-core <a href="https://www.nxp.com/products/i.MX-RT1180">i.MX-RT1180</a>.
+            It minimizes the layers of abstraction between your test software and the device under test.
+            Access MCU peripherals through a minimal software stack available on <a href="https://github.com/neukinlabs/neucom">GitHub</a>.
           </p>
           <p class="section-text">
-            Test system configuration as code. Tests as code.
-            Access raw GPIOs and peripherals through a minimal software stack you download on <a href="https://github.com/neukinlabs/neucom" style="text-decoration: underline;">GitHub</a>.
-            Fewer abstractions with more control. No GUI required.
+            Adapt the hardware to your application by designing custom I/O daughtercards connected through a <a href="https://www.harting.com/en-US/p/DIN-Signal-R096FS-30C1-2-09732966801">high-density HARTING connector</a>.
+            MCU pins can be configured for digital I/O, SPI, CAN, PWM and other peripheral functions.
           </p>
           <p class="section-text">
-            Need more I/O? Network multiple Helix 1s in a leader/follower configuration.
-            Gigabit Ethernet carrier-to-carrier backbone with gPTP synchronization and Time-Sensitive Networking (TSN) for
-            bounded latency communication.
-            Scale I/O without redesigning the test system.
+            Each carrier features three Gigabit Ethernet interfaces: one for host communication and two for interconnecting carriers.
+            Scale your test system by connecting multiple Helix 1 boards in a leader/follower configuration.
+            gPTP provides a common time base, while planned support for Time-Sensitive Networking (TSN) will enable bounded-latency communication.
           </p>
         </div>
       </div>
@@ -249,17 +261,14 @@
 
     <section id="contact" class="content">
       <div class="container section-grid">
-        <div class="section-label">
-          Contact
+        <div>
+          <h2>Pilot</h2>
         </div>
         <div>
-          <h2>
-            Can Neukin work for me?
-          </h2>
           <p class="section-text">
-            Email <a href="mailto:andrei@neukinlabs.com" style="text-decoration: underline;">andrei@neukinlabs.com</a>.
-            We're looking for an embedded development team interested in a pilot project. The end result will be a fully integrated
-            test system using one or multiple custom daughtercards for your specific DUT verification needs.
+            We're looking for an embedded development team interested in a pilot project to integrate Helix 1 into their testing workflow.
+            The aim is to develop an integrated test system with application-specific I/O daughtercards.
+            Email me, <a href="mailto:andrei@neukinlabs.com">andrei@neukinlabs.com</a> to discuss your application.
           </p>
         </div>
       </div>
@@ -269,7 +278,11 @@
 
   <footer>
     <div class="container">
-      © <span id="year"></span> NEUKIN AB
+      © <span id="year"></span> NEUKIN AB<br>
+      Organisation number: 559611-9221<br>
+      VAT number: SE559611922101<br>
+      Registered office: Nacka, Sweden<br>
+      <a href="mailto:info@neukinlabs.com">info@neukinlabs.com</a>
     </div>
   </footer>
 
