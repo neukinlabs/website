@@ -100,7 +100,7 @@
 
     .section-grid {
       display: grid;
-      grid-template-columns: 1fr 2fr;
+      grid-template-columns: 1fr 1fr;
       gap: 60px;
     }
 
@@ -130,10 +130,6 @@
       width: 100%;
       height: auto;
       margin-top: 24px;
-    }
-
-    .section-grid {
-      grid-template-columns: 1fr 1fr;
     }
     
     .section-text:first-child {
@@ -166,14 +162,16 @@
         padding: 100px 0;
       }
 
+      .section-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
       section.content {
         padding: 70px 0;
       }
-
-      .footer-inner {
-        flex-direction: column;
-      }
     }
+
   </style>
 </head>
 
